@@ -1,0 +1,40 @@
+# Example for the command-line engine (python run.py), with one or several sites:
+#   copy this file to config.yaml (or use --config config.sites.example.yaml), then:  python run.py --demo
+# The Windows app does not need this: it asks for the site ID, the pairing code and the camera, and you draw the zones in its window.
+platform_url: "https://your-platform.example"   # address of your Veero website (Cloudflare / Vercel)
+language: fr
+
+camera: {sample_interval: 1.0, model: yolo11n.pt, confidence: 0.4}
+privacy: {blur_faces: true}
+telegram: {bot_token: "", hse_chat_id: "", quality_chat_id: "", admin_chat_id: ""}
+detectors: []
+
+sites:
+  - id: usine-oran                         # the SITE ID shown in the administration portal (Compte)
+    name: "Usine Oran"
+    cameras:                                # one entry per camera. Three ways to describe one:
+      - {id: CAM-01, name: "Entrance (IP camera)", brand: hikvision, host: 192.168.1.10, user: admin, password: "pass", stream: sub}
+      - {id: CAM-02, name: "Workshop (DVR channel 1)", brand: dahua, host: 192.168.1.108, user: admin, password: "pass", channel: 1, stream: sub}
+      - {id: CAM-03, name: "Dock (DVR channel 2)", brand: dahua, host: 192.168.1.108, user: admin, password: "pass", channel: 2, stream: sub}
+      # - {id: CAM-04, name: "From a phone", source: "http://192.168.1.25:8080/video"}
+      # - {id: CAM-05, name: "Any brand", url: "rtsp://user:pass@192.168.1.20:554/stream1"}
+      # - {id: CAM-06, name: "Test video", source: "C:/videos/test.mp4"}
+    zones:                                  # polygons in 0..1 of the picture: draw them with  python tools/zones.py --source <camera>
+      - id: Z1
+        name: "Atelier de production"
+        domain: hse                         # hse -> alerts the HSE manager by default
+        camera: CAM-02                      # which camera this zone is drawn on (default: the first one)
+        polygon: [[0.04, 0.08], [0.46, 0.08], [0.46, 0.52], [0.04, 0.52]]
+        watch: [restricted, fall, vehicle]  # risk types to look for here (see MODELS.md for the others)
+      - id: Z2
+        name: "Conditionnement"
+        domain: quality
+        camera: CAM-03
+        polygon: [[0.5, 0.46], [0.96, 0.46], [0.96, 0.96], [0.5, 0.96]]
+        watch: [foreign]
+      - id: Z3
+        name: "Sortie de secours nord"
+        domain: hse
+        camera: CAM-01
+        polygon: [[0.78, 0.08], [0.96, 0.08], [0.96, 0.4], [0.78, 0.4]]
+        watch: [exit_blocked]

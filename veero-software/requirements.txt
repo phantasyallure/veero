@@ -1,0 +1,7 @@
+# Command-line engine (python run.py). The Windows app needs requirements-desktop.txt instead.
+pyyaml
+# Live camera mode only (not needed for --demo):
+# ultralytics
+# opencv-python
+# numpy
+# For running the tests:  pytest
