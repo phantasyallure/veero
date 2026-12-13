@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>HSE & Qualité par caméras — Veero</title><link rel="icon" href="/static/favicon.png"><link rel="apple-touch-icon" href="/static/apple-touch-icon.png"><link rel="manifest" href="/static/manifest.json"><meta name="theme-color" content="#f4f7fa"><meta name="description" content="Caméras HSE et qualité : détectez les risques, alertez le bon responsable et suivez les échéances de vos équipements."><meta property="og:type" content="website"><meta property="og:site_name" content="Veero"><meta property="og:title" content="HSE & Qualité par caméras — Veero"><meta property="og:description" content="Caméras HSE et qualité : détectez les risques, alertez le bon responsable et suivez les échéances de vos équipements."><meta property="og:image" content="https://veero.vercel.app/static/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="675"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="HSE & Qualité par caméras — Veero"><meta name="twitter:description" content="Caméras HSE et qualité : détectez les risques, alertez le bon responsable et suivez les échéances de vos équipements."><meta name="twitter:image" content="https://veero.vercel.app/static/og.jpg"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/static/ui.css"><script src="/static/brand.js"></script><script src="/static/icons.js"></script><script src="/static/download.js"></script></head>
+<body><div id="hdr"></div><main class="pub-main">
+<section class="hero-sec"><div class="wrap hero">
+<div><span class="eyebrow"><span data-ic="shield" data-c="sm"></span> HSE &amp; Qualité</span>
+<h1>Sécurité et qualité sous contrôle, en temps réel.</h1>
+<p class="lead">Vos caméras repèrent les risques HSE et les défauts de qualité, alertent le bon responsable et gardent la trace de tout : rapports, analyses et échéances de vos équipements.</p>
+<div class="facts"><span><span data-ic="camera" data-c="sm"></span>Détection par caméra</span><span><span data-ic="phone" data-c="sm"></span>Alerte sur mobile</span><span><span data-ic="lock" data-c="sm"></span>Visages floutés</span></div></div>
+<div class="login" id="login">
+<form id="fl" novalidate><h2>Connexion</h2>
+<label class="field"><span>E-mail de l’administration</span><input name="ident" type="email" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="vous@entreprise.com"></label>
+<label class="field"><span>Mot de passe</span><input name="secret" type="password" required autocomplete="current-password"></label>
+<p class="info"><span data-ic="phone" data-c="sm"></span><span>Responsable HSE ou qualité ? Vos alertes se trouvent dans l’application mobile : connectez-vous-y avec votre identifiant et votre code PIN.</span></p>
+<div class="err" role="alert"></div><button class="btn">Se connecter</button>
+<p class="or">Pas encore de compte ?</p><button type="button" class="btn alt" id="goS">Créer un compte</button></form>
+<form id="fs" hidden><button type="button" class="back" id="goL"><span data-ic="arrowLeft" data-c="sm flip"></span> Retour à la connexion</button><h2>Créer un compte</h2>
+<label class="field"><span>Nom de l’entreprise ou du site</span><input name="business" required maxlength="60" autocomplete="organization"></label>
+<div class="g2"><label class="field"><span>Type</span><select name="type"><option value="industry">Industrie / usine</option><option value="food">Agroalimentaire</option><option value="logistics">Logistique / entrepôt</option><option value="construction">BTP / chantier</option><option value="other">Autre</option></select></label>
+<label class="field"><span>Ville</span><input name="city" maxlength="60" autocomplete="address-level2"></label></div>
+<label class="field"><span>Nom du responsable de l’administration</span><input name="manager" required maxlength="60" autocomplete="name"></label>
+<label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="username" required></label>
+<label class="field"><span>Mot de passe (8 caractères min.)</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+<div class="err" role="alert"></div><button class="btn">Créer mon compte</button>
+<p class="hint">En créant un compte, vous acceptez notre <a href="/privacy">politique de confidentialité</a>.</p></form></div></div></section>
+
+<section class="band"><div class="wrap"><div class="sec-h"><span class="eyebrow-l">Fonctionnalités</span><h2>Ce que Veero surveille pour vous</h2></div>
+<div class="cards">
+<div class="card feat"><span class="k-i hse" data-ic="flame"></span><h3>HSE : hygiène, sécurité, environnement</h3><p>Flamme ou fumée, EPI manquant, chute, fuite ou déversement, issue de secours obstruée, entrée en zone interdite, chariot trop proche d’un piéton. Le responsable HSE reçoit l’alerte avec la zone concernée.</p></div>
+<div class="card feat"><span class="k-i quality" data-ic="spray"></span><h3>Qualité</h3><p>Saleté ou corps étranger près du produit, tenue d’hygiène manquante, produit au sol, nuisible, contamination croisée, rupture de la chaîne du froid. Le responsable qualité est prévenu aussitôt.</p></div>
+<div class="card feat"><span class="k-i" data-ic="calendar"></span><h3>Registre et échéances</h3><p>Saisissez vos extincteurs, lots, étalonnages, certificats et contrôles avec leur date : Veero prévient avant qu’ils n’expirent.</p></div>
+<div class="card feat"><span class="k-i" data-ic="chart"></span><h3>Direction</h3><p>Un tableau de bord unique : rapports du jour et du mois, analyses par zone et par type de risque, historique des alertes et délais de traitement.</p></div>
+<div class="card feat"><span class="k-i" data-ic="users"></span><h3>Deux responsables, pas d’équipe à gérer</h3><p>Un responsable HSE et un responsable qualité par site, chacun avec son identifiant et son code PIN. Chacun ne voit que les alertes de son domaine.</p></div>
+<div class="card feat"><span class="k-i" data-ic="lock"></span><h3>Respect de la vie privée</h3><p>Les visages sont floutés et nous ne vendons aucune donnée. Détails dans notre <a href="/privacy">politique de confidentialité</a>.</p></div></div></div></section>
+
+<section class="band alt"><div class="wrap"><div class="sec-h"><span class="eyebrow-l">Mise en route</span><h2>Comment ça marche</h2></div>
+<ol class="steps"><li>Créez le compte de votre entreprise ou de votre site.</li><li>Installez l’application sur l’ordinateur du site et connectez vos caméras avec l’identifiant et le code d’appairage de votre espace.</li><li>Nommez votre responsable HSE et votre responsable qualité : ils reçoivent les alertes sur leur téléphone.</li><li>Suivez tout depuis votre espace : risques en cours, rapports, registre des échéances.</li></ol></div></section>
+
+<section class="band" id="tarifs" hidden><div class="wrap"><div class="sec-h"><span class="eyebrow-l">Tarifs</span><h2>Choisissez la formule adaptée à votre site</h2><p>Des formules simples et transparentes, sans engagement caché.</p></div>
+<div class="bill" id="bill" hidden><button class="on" data-b="m">Mensuel</button><button data-b="y">Annuel<small id="bsv" hidden></small></button></div>
+<div class="plans" id="plans"></div></div></section>
+
+<section class="band alt" id="telecharger" hidden><div class="wrap"><div class="sec-h"><span class="eyebrow-l">Application</span><h2>Téléchargez l’application pour Windows</h2><p>Installez-la sur l’ordinateur de votre site : elle se connecte aux caméras et relie tout à votre espace automatiquement.</p></div>
+<div class="cards"><div class="card feat"><span class="k-i" data-ic="download"></span><h3>1. Installez</h3><p>Lancez le fichier téléchargé. Si Windows affiche un avertissement, cliquez sur « Informations complémentaires », puis « Exécuter quand même ».</p></div>
+<div class="card feat"><span class="k-i" data-ic="key"></span><h3>2. Votre identifiant</h3><p>Créez votre compte, puis copiez dans l’application l’identifiant de votre site et son code d’appairage (page Compte).</p></div>
+<div class="card feat"><span class="k-i" data-ic="camera"></span><h3>3. Votre caméra</h3><p>Entrez l’adresse IP de la caméra et appuyez sur « Connect ». Vos zones surveillées apparaissent dans votre espace.</p></div></div>
+<p style="margin-top:22px"><a class="btn lg" id="dl" href="#" download><span data-ic="download" data-c="sm"></span> Télécharger pour Windows</a></p></div></section>
+</main><div id="ftr"></div><script src="/static/site.js"></script><script src="/static/ui-public.js"></script><script src="/static/landing.js"></script></body></html>

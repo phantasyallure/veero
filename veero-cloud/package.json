@@ -1,0 +1,21 @@
+{
+  "name": "veero-dashboard",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Veero Solutions — camera-based HSE & quality control platform (Cloudflare or Vercel + Supabase)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node dev-server.js",
+    "dev:d1": "node dev-server.js --d1",
+    "dev:mock": "node dev-server.js --mock",
+    "test": "node --test test/core.test.js test/d1.test.js",
+    "seed":"node tools/seed-demo.js","simulate": "node tools/simulate.js",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
