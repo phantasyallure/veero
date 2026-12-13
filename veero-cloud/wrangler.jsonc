@@ -1,0 +1,19 @@
+{
+  // Veero on Cloudflare (Workers + static assets). Deploy:  npm install  &&  npx wrangler deploy
+  // Secrets (never in this file):  npx wrangler secret put ACCESS_CODE   (see docs/CLOUDFLARE.md)
+  "name": "veero",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",      // /admin -> admin.html, /app -> app.html ...
+    "run_worker_first": ["/api"]                // only the API runs code; every other request is a free static file
+  },
+  "vars": {
+    "TZ_NAME": "Africa/Algiers",
+    "PLATFORM_NAME": "Veero"
+  },
+  "observability": { "enabled": true }
+}
