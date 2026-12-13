@@ -37,14 +37,17 @@ function createHandler({ env, fetch: realFetch }) {
   /* database: a Cloudflare D1 binding named DB (lib/d1.js), else Supabase through SUPABASE_URL + SUPABASE_SERVICE_KEY */
   const useD1 = !!(env.DB && typeof env.DB.prepare === "function");
   const fetchFn = useD1 ? require("./d1").createD1Fetch(env.DB) : realFetch;
+  /* database: a Cloudflare D1 binding named DB (lib/d1.js), else Supabase through SUPABASE_URL + SUPABASE_SERVICE_KEY */
+  const useD1 = !!(env.DB && typeof env.DB.prepare === "function");
+  const fetchFn = useD1 ? require("./d1").createD1Fetch(env.DB) : realFetch;
   const code = env.ACCESS_CODE || "";
   const platformToken = code ? crypto.createHmac("sha256", code).update("veero-session").digest("hex") : "";
-  const sbUrl = useD1 ? "http://d1.local" : (env.SUPABASE_URL || "").replace(/\/+$/, "");
+ const sbUrl = useD1 ? "http://d1.local" : (env.SUPABASE_URL || "").replace(/\/+$/, "");
   const sbKey = useD1 ? "d1" : (env.SUPABASE_SERVICE_KEY || "");
   const geminiKey = env.GEMINI_API_KEY || "";
   const models = env.GEMINI_MODELS ? env.GEMINI_MODELS.split(",").map((s) => s.trim()).filter(Boolean) : AI.MODELS;
   const tz = env.TZ_NAME || "Africa/Algiers";
-  const secret = env.SESSION_SECRET || (useD1 ? "" : sbKey) || code;
+ const secret = env.SESSION_SECRET || (useD1 ? "" : sbKey) || code;
   const DEFAULT_BRAND = (env.PLATFORM_NAME || "Veero").trim() || "Veero";
   const fails = new Map();
   let asks = [];
