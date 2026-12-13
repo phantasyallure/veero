@@ -1,8 +1,0 @@
-# Everything needed to run / build the desktop app (Windows):   pip install -r requirements-desktop.txt
-customtkinter>=5.2.2
-opencv-python
-pillow
-numpy
-pyyaml
-ultralytics
-pyinstaller
