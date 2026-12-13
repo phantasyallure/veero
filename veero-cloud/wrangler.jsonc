@@ -13,7 +13,7 @@
   },
   // Database: Cloudflare D1. Run d1.sql in its Console once. No SUPABASE_* secrets are needed while this binding exists.
   "d1_databases": [
-    { "binding": "DB", "database_name": "veero-files", "database_id": "599ee110-1453-4ef7-9ccb-602aaf736e9c" }
+    { "binding": "DB", "database_name": "veero-db", "database_id": "599ee110-1453-4ef7-9ccb-602aaf736e9c" }
   ],
   "vars": {
     "TZ_NAME": "Africa/Algiers",
